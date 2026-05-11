@@ -1,0 +1,29 @@
+# Claude Code sẽ bỏ qua những path này khi duyệt codebase
+
+# Build output — không liên quan đến logic
+**/bin/
+**/obj/
+
+# EF Core Migrations — generated code, ít cần đọc
+**/Persistence/Migrations/
+
+# Test results
+**/TestResults/
+**/*.trx
+
+# IDE & OS artifacts
+.vs/
+**/.idea/
+**/*.user
+**/Thumbs.db
+**/.DS_Store
+
+# Logs & DB files
+**/*.log
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# NuGet cache
+**/.nuget/
+**/packages/

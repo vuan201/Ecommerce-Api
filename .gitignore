@@ -1,0 +1,55 @@
+## .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+.vs/
+*.DotSettings.user
+
+## Build & Publish
+publish/
+out/
+artifacts/
+
+## EF Core Migrations (generated, không cần track file tạm)
+# Bỏ comment nếu muốn bỏ qua migrations
+# **/Persistence/Migrations/
+
+## Secrets & Config
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+*.pfx
+*.p12
+
+## Docker
+.dockerignore
+
+## Logs
+logs/
+*.log
+
+## Test Results
+TestResults/
+*.trx
+*.coveragexml
+coverage/
+
+## Database files (SQLite dev)
+*.db
+*.db-shm
+*.db-wal
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## IDE
+.idea/
+*.sln.DotSettings
+
+## Claude Code — local secrets (không commit token)
+.claude/settings.json
+.claude/settings.local.json
