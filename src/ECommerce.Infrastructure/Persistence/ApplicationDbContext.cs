@@ -36,6 +36,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<Review> Reviews => Set<Review>();
     public DbSet<Coupon> Coupons => Set<Coupon>();
+    public DbSet<SellerApplication> SellerApplications => Set<SellerApplication>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

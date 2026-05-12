@@ -4,6 +4,7 @@ public interface IUnitOfWork : IDisposable
 {
     IUserRepository Users { get; }
     IProductRepository Products { get; }
+    ISellerApplicationRepository SellerApplications { get; }
     ICategoryRepository Categories { get; }
     IOrderRepository Orders { get; }
     IReviewRepository Reviews { get; }

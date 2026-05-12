@@ -10,10 +10,12 @@ namespace Api.Controllers;
 public class ProductsController : BaseApiController
 {
     private readonly ICurrentUserService _currentUser;
+    private readonly IAuthorizationService _authorizationService;
 
-    public ProductsController(ICurrentUserService currentUser)
+    public ProductsController(ICurrentUserService currentUser, IAuthorizationService authorizationService)
     {
         _currentUser = currentUser;
+        _authorizationService = authorizationService;
     }
 
     [HttpGet]
@@ -58,6 +60,10 @@ public class ProductsController : BaseApiController
     [Authorize(Policy = "SellerOrAdmin")]
     public async Task<IActionResult> UpdateProduct(Guid id, [FromBody] UpdateProductRequest request, CancellationToken ct)
     {
+        var product = await Sender.Send(new GetProductQuery(id), ct);
+        var authResult = await _authorizationService.AuthorizeAsync(User, product, "ProductOwner");
+        if (!authResult.Succeeded) return Forbid();
+
         var command = new UpdateProductCommand(id, request.Name, request.Slug, request.Description, request.Price, request.Currency, request.StockQuantity, request.CategoryId);
         var result = await Sender.Send(command, ct);
         return OkResult(result);
@@ -67,6 +73,10 @@ public class ProductsController : BaseApiController
     [Authorize(Policy = "SellerOrAdmin")]
     public async Task<IActionResult> DeleteProduct(Guid id, CancellationToken ct)
     {
+        var product = await Sender.Send(new GetProductQuery(id), ct);
+        var authResult = await _authorizationService.AuthorizeAsync(User, product, "ProductOwner");
+        if (!authResult.Succeeded) return Forbid();
+
         await Sender.Send(new DeleteProductCommand(id), ct);
         return OkResult<object?>(null, "Product deleted.");
     }
@@ -75,6 +85,10 @@ public class ProductsController : BaseApiController
     [Authorize(Policy = "SellerOrAdmin")]
     public async Task<IActionResult> UploadProductImage(Guid id, IFormFile file, [FromQuery] bool isPrimary = false, CancellationToken ct = default)
     {
+        var product = await Sender.Send(new GetProductQuery(id), ct);
+        var authResult = await _authorizationService.AuthorizeAsync(User, product, "ProductOwner");
+        if (!authResult.Succeeded) return Forbid();
+
         var command = new UploadProductImageCommand(id, file.OpenReadStream(), file.FileName, isPrimary);
         var result = await Sender.Send(command, ct);
         return OkResult(result, "Image uploaded.");

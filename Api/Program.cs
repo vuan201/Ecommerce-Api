@@ -1,9 +1,11 @@
+using Api.Authorization;
 using Api.Extensions;
 using Api.Middleware;
 using ECommerce.Application;
 using ECommerce.Application.Common.Interfaces;
 using ECommerce.Infrastructure;
 using ECommerce.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,7 +25,9 @@ builder.Services.AddAuthorization(opts =>
 {
     opts.AddPolicy("AdminOnly",     p => p.RequireRole("Admin"));
     opts.AddPolicy("SellerOrAdmin", p => p.RequireRole("Seller", "Admin"));
+    opts.AddPolicy("ProductOwner",  p => p.AddRequirements(new ProductOwnerRequirement()));
 });
+builder.Services.AddSingleton<IAuthorizationHandler, ProductOwnerAuthorizationHandler>();
 
 // CORS
 builder.Services.AddCors(opts =>

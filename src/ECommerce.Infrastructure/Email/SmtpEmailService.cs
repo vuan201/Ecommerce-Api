@@ -50,4 +50,8 @@ public class SmtpEmailService : IEmailService
     public Task SendPasswordResetAsync(string to, string resetLink, CancellationToken ct = default) =>
         SendAsync(to, "Reset Your Password",
             $"<p>Click <a href='{resetLink}'>here</a> to reset your password. Link expires in 1 hour.</p>", ct);
+
+    public Task SendEmailVerificationAsync(string to, string verificationLink, CancellationToken ct = default) =>
+        SendAsync(to, "Verify Your Email Address",
+            $"<p>Click <a href='{verificationLink}'>here</a> to verify your email address. Link expires in 24 hours.</p>", ct);
 }

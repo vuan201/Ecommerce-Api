@@ -16,6 +16,7 @@ public class UnitOfWork : IUnitOfWork
     private ICouponRepository? _coupons;
     private IRefreshTokenRepository? _refreshTokens;
     private IAddressRepository? _addresses;
+    private ISellerApplicationRepository? _sellerApplications;
 
     public UnitOfWork(ApplicationDbContext context) => _context = context;
 
@@ -27,6 +28,7 @@ public class UnitOfWork : IUnitOfWork
     public ICouponRepository Coupons     => _coupons       ??= new CouponRepository(_context);
     public IRefreshTokenRepository RefreshTokens => _refreshTokens ??= new RefreshTokenRepository(_context);
     public IAddressRepository Addresses  => _addresses     ??= new AddressRepository(_context);
+    public ISellerApplicationRepository SellerApplications => _sellerApplications ??= new SellerApplicationRepository(_context);
 
     public async Task<int> SaveChangesAsync(CancellationToken ct = default) =>
         await _context.SaveChangesAsync(ct);

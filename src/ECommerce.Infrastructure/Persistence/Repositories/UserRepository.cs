@@ -27,4 +27,32 @@ public class UserRepository : IUserRepository
 
     public async Task<bool> ExistsByUserNameAsync(string userName, CancellationToken ct = default) =>
         await _context.Users.AnyAsync(u => u.UserName == userName, ct);
+
+    public async Task<(IReadOnlyList<ApplicationUser> Users, int Total)> GetPagedAsync(
+        int pageNumber, int pageSize, string? search, bool includeDeleted, CancellationToken ct = default)
+    {
+        var query = includeDeleted
+            ? _context.Users.IgnoreQueryFilters()
+            : _context.Users.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+            query = query.Where(u =>
+                u.UserName!.Contains(search) ||
+                u.Email!.Contains(search));
+
+        var total = await query.CountAsync(ct);
+        var users = await query
+            .OrderBy(u => u.UserName)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(ct);
+
+        return (users, total);
+    }
+
+    public async Task<ApplicationUser?> GetWithProfileForAdminAsync(Guid id, CancellationToken ct = default) =>
+        await _context.Users
+            .IgnoreQueryFilters()
+            .Include(u => u.Profile)
+            .FirstOrDefaultAsync(u => u.Id == id, ct);
 }
